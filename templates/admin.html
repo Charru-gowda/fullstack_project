@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-4">Admin Panel</h1>
+
+<!-- Search Bar -->
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" class="form-control" name="search" placeholder="Search..." value="{{ search_query }}">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+<!-- Messages Table -->
+<div class="table-responsive">
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th><a class="text-white" href="?sort_by=id&order={{ next_order }}&search={{ search_query }}">ID</a></th>
+            <th><a class="text-white" href="?sort_by=name&order={{ next_order }}&search={{ search_query }}">Name</a></th>
+            <th><a class="text-white" href="?sort_by=email&order={{ next_order }}&search={{ search_query }}">Email</a></th>
+            <th><a class="text-white" href="?sort_by=message&order={{ next_order }}&search={{ search_query }}">Message</a></th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for msg in messages %}
+        <tr>
+            <td>{{ msg[0] }}</td>
+            <td>{{ msg[1] }}</td>
+            <td>{{ msg[2] }}</td>
+            <td>{{ msg[3] }}</td>
+            <td>
+                <a href="{{ url_for('edit_message', id=msg[0]) }}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{{ url_for('delete_message', id=msg[0]) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<!-- Pagination -->
+<nav>
+    <ul class="pagination justify-content-center">
+        {% if page > 1 %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page-1 }}&sort_by={{ sort_by }}&order={{ order }}&search={{ search_query }}">Previous</a>
+        </li>
+        {% endif %}
+
+        <li class="page-item disabled"><span class="page-link">Page {{ page }} of {{ total_pages }}</span></li>
+
+        {% if page < total_pages %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page+1 }}&sort_by={{ sort_by }}&order={{ order }}&search={{ search_query }}">Next</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endblock %}
